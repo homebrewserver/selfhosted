@@ -28,3 +28,21 @@ Scripts and raw results for the homebrewserver.club article "HyperQwen vs vLLM: 
 - Single-user mode: none.
 
 Five stock vLLM results in the article (one long request; 4, 8 and 16 at once; 8 long at once) come from `../qwen38-four-engines/results.jsonl`.
+
+## Follow-up, 3 December 2026: long agent prompts and the prefix cache
+
+One request at a time with an agent-style prompt: a system prompt, 10 tool definitions and files from the HyperQwen repo, then a question, at about 16,000 and 31,000 tokens. Each round sends three requests back to back: **cold** (a new session id at the start, so nothing is cached), **repeat** (the same request again) and **turn2** (the same prefix plus the cold answer and a second question). Three rounds, medians. The answers are new prose, not copies of the prompt.
+
+| File | What it is |
+|---|---|
+| `prefix_bench.py` | the client for this test; `--dry` prints the prompt size |
+| `run-prefix.sh` | runs it on stock vLLM and the three HyperQwen modes |
+| `results-prefix.jsonl` | one line per setup and size: medians plus every request (time to first token, decode speed, prompt and cached tokens) |
+| `server-hq-*-p.log`, `server-hq-batch-p-after-run.log` | HyperQwen server logs for this run |
+| `results-prefix-excluded-toolcall-*.jsonl` | two earlier attempts without the assistant prefill: the model answered with a tool call (about 30-80 tokens), so their decode speeds are not used |
+
+Changes for this run:
+
+- Every reply starts with the same assistant text, `From the files I've already read:`, sent with `continue_final_message` (a vLLM option), because with tool definitions in the system prompt the model otherwise called a tool. Timing counts every streamed chunk.
+- The desktop held about 1.0 GiB of the GPU (0.5-0.7 GiB on 22 November). Batch mode at `GPU_UTIL=0.92` failed on the first 16k prompt (HTTP 500; its log was not kept), so it ran at `GPU_UTIL=0.90`, with a cache of 188,071 tokens.
+- Stock vLLM ran at `--max-model-len 32768` with `--enable-prompt-tokens-details`; 34,816 did not fit (see `setup-log.md`), so the long prompt is 31k tokens, leaving room for the second turn and a 512-token answer.

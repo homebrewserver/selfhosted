@@ -138,3 +138,64 @@ hq-single-c: ready in 214.52 s; GPU KV cache size: 45,656 tokens Maximum concurr
 OWN hq-single-c: e2e 201.75 tok/s, decode 64*1000/medTPOT 4575, median TPOT 13.99 ms, mean TTFT 134937.05 ms, failed 0
 GSM hq-single-c: hq-single-c GSM8K n=200 acc=0.960 mean_tokens=381 232s 
 === run done 2026-11-22 07:08:31
+=== prefix run start 2026-12-03 06:12:19; power limit 350.00 W; desktop GPU 1066 MiB
+ValueError: To serve at least one request with the model's max seq len (34816), (2.44 GiB KV cache is needed, which is larger than the available KV cache memory (1.0 GiB). Based on the available memory, the estimated maximum model length is 10976. Try increasing `gpu_memory_utilization` (which also controls CPU memory on the CPU backend) or decreasing `max_model_len` when initializing the engine. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.
+    raise RuntimeError(
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+stock vllm 32768 seqs32 check: ready in 46.368646858 s; Model loading took 18.28 GiB GPU KV cache size: 43,690 tokens Maximum concurrency for 32,768 tokens per request: 1.33x ; VRAM VLLM::EngineCore, 22480 MiB;; args: --max-model-len 32768 --gpu-memory-utilization 0.93 --max-num-seqs 32 --max-cudagraph-capture-size 32 --enable-prompt-tokens-details
+=== prefix run start 2026-12-03 06:19:31; power limit 350.00 W; desktop GPU 23522 MiB
+stock vllm 32768 seqs32: ready in 44.585632505 s; Model loading took 18.28 GiB GPU KV cache size: 43,690 tokens Maximum concurrency for 32,768 tokens per request: 1.33x ; VRAM VLLM::EngineCore, 22480 MiB;; args: --max-model-len 32768 --gpu-memory-utilization 0.93 --max-num-seqs 32 --max-cudagraph-capture-size 32 --enable-prompt-tokens-details
+enable_prefix_caching=True
+Mamba cache mode is set to 'align' for Qwen3_5ForConditionalGeneration by default when prefix caching is enabled
+  after vllm-prefix16k: GPU apps [VLLM::EngineCore, 22988 MiB;]; GPU total 23971 MiB
+=== prefix run start 2026-12-03 06:22:43; power limit 350.00 W; desktop GPU 975 MiB
+stock vllm 32768 seqs32: ready in 45.158765874 s; Model loading took 18.28 GiB GPU KV cache size: 43,690 tokens Maximum concurrency for 32,768 tokens per request: 1.33x ; VRAM VLLM::EngineCore, 22480 MiB;; args: --max-model-len 32768 --gpu-memory-utilization 0.93 --max-num-seqs 32 --max-cudagraph-capture-size 32 --enable-prompt-tokens-details
+enable_prefix_caching=True
+Mamba cache mode is set to 'align' for Qwen3_5ForConditionalGeneration by default when prefix caching is enabled
+  after vllm-prefix16k: GPU apps [VLLM::EngineCore, 22988 MiB;]; GPU total 23971 MiB
+=== prefix run start 2026-12-03 06:26:27; power limit 350.00 W; desktop GPU 23971 MiB
+stock vllm 32768 seqs32: ready in 44.634543381 s; Model loading took 18.28 GiB GPU KV cache size: 43,690 tokens Maximum concurrency for 32,768 tokens per request: 1.33x ; VRAM VLLM::EngineCore, 22480 MiB;; args: --max-model-len 32768 --gpu-memory-utilization 0.93 --max-num-seqs 32 --max-cudagraph-capture-size 32 --enable-prompt-tokens-details
+enable_prefix_caching=True
+Mamba cache mode is set to 'align' for Qwen3_5ForConditionalGeneration by default when prefix caching is enabled
+  after vllm-prefix16k: GPU apps [VLLM::EngineCore, 22988 MiB;]; GPU total 23971 MiB
+  after vllm-prefix31k: GPU apps [VLLM::EngineCore, 22988 MiB;]; GPU total 23971 MiB
+hq-batch-p: ready in 251.20 s; GPU KV cache size: 203,299 tokens Maximum concurrency for 150,000 tokens per request: 1.36x max_num_seqs=64 Model loading took 14.17 GiB ; VRAM VLLM::EngineCore, 22836 MiB;; total GPU 23819 MiB; overrides: GPU_UTIL=0.92
+  PASS  kvarn-v2-runner-0.33.0.patch applied (SPEC=dflash2 + CTX=huge available)
+== single-user DFlash2 drafter (optional, SPEC=dflash2)
+resolve_config: WARNING: SPEC=dflash2 is set but batch mode ignores it (SPEC is a single-user control)
+  after hq-batch-prefix16k: GPU apps [VLLM::EngineCore, 23056 MiB;]; GPU total 24039 MiB
+  after hq-batch-prefix31k: GPU apps [VLLM::EngineCore, 16274 MiB;]; GPU total 17257 MiB
+hq-batch-p: ready in 1492.5 s; ; VRAM VLLM::EngineCore, 22634 MiB;; total GPU 23617 MiB; overrides: GPU_UTIL=0.92
+hq-single-b-p: ready in 106.04 s; GPU KV cache size: 67,312 tokens Maximum concurrency for 65,536 tokens per request: 1.03x max_num_seqs=8 Model loading took 14.93 GiB ; VRAM VLLM::EngineCore, 22634 MiB;; total GPU 23617 MiB; overrides: 
+  PASS  kvarn-v2-runner-0.33.0.patch applied (SPEC=dflash2 + CTX=huge available)
+== single-user DFlash2 drafter (optional, SPEC=dflash2)
+[effective-config] CTX=fast SPEC=dflash2 FA2_FP8KV=0 (default)
+[start_qwen] note: the pool holds about 5 to 6 resident requests on ~1k-token prompts and 1 at MAX_LEN=65536 -- 380 pages of 448 tokens, and each request reserves 60 of them for recurrent state at DFLASH_TOKENS=7 before any context. MAX_SEQS=8 admits more than that and the rest queue.
+  after hq-single-b-prefix16k: GPU apps [VLLM::EngineCore, 23114 MiB;]; GPU total 24097 MiB
+=== prefix run start 2026-12-03 06:46:16; power limit 350.00 W; desktop GPU 24097 MiB
+stock vllm 32768 seqs32: ready in 227.395402862 s; Model loading took 18.28 GiB GPU KV cache size: 43,690 tokens Maximum concurrency for 32,768 tokens per request: 1.33x ; VRAM VLLM::EngineCore, 22480 MiB;; args: --max-model-len 32768 --gpu-memory-utilization 0.93 --max-num-seqs 32 --max-cudagraph-capture-size 32 --enable-prompt-tokens-details
+enable_prefix_caching=True
+Mamba cache mode is set to 'align' for Qwen3_5ForConditionalGeneration by default when prefix caching is enabled
+  after vllm-prefix16k: GPU apps [VLLM::EngineCore, 22988 MiB;]; GPU total 23971 MiB
+  after vllm-prefix31k: GPU apps [VLLM::EngineCore, 22988 MiB;]; GPU total 23971 MiB
+hq-single-b-p: ready in 233.48 s; GPU KV cache size: 67,312 tokens Maximum concurrency for 65,536 tokens per request: 1.03x max_num_seqs=8 Model loading took 14.93 GiB ; VRAM VLLM::EngineCore, 22634 MiB;; total GPU 23617 MiB; overrides: 
+  PASS  kvarn-v2-runner-0.33.0.patch applied (SPEC=dflash2 + CTX=huge available)
+== single-user DFlash2 drafter (optional, SPEC=dflash2)
+[effective-config] CTX=fast SPEC=dflash2 FA2_FP8KV=0 (default)
+[start_qwen] note: the pool holds about 5 to 6 resident requests on ~1k-token prompts and 1 at MAX_LEN=65536 -- 380 pages of 448 tokens, and each request reserves 60 of them for recurrent state at DFLASH_TOKENS=7 before any context. MAX_SEQS=8 admits more than that and the rest queue.
+  after hq-single-b-prefix16k: GPU apps [VLLM::EngineCore, 23114 MiB;]; GPU total 24097 MiB
+  after hq-single-b-prefix31k: GPU apps [VLLM::EngineCore, 23124 MiB;]; GPU total 24107 MiB
+hq-single-c-p: ready in 90.700 s; GPU KV cache size: 45,656 tokens Maximum concurrency for 45,056 tokens per request: 1.01x max_num_seqs=4 Model loading took 14.93 GiB ; VRAM VLLM::EngineCore, 22468 MiB;; total GPU 23451 MiB; overrides: DFLASH_TOKENS=15 KV_MEM=4800000000 MAX_LEN=45056
+  PASS  kvarn-v2-runner-0.33.0.patch applied (SPEC=dflash2 + CTX=huge available)
+== single-user DFlash2 drafter (optional, SPEC=dflash2)
+[effective-config] CTX=fast SPEC=dflash2 FA2_FP8KV=0 (default)
+[start_qwen] note: the pool holds about 2 resident requests on ~1k-token prompts and 1 at MAX_LEN=45056 -- 305 pages of 480 tokens, and each request reserves 102 of them for recurrent state at DFLASH_TOKENS=15 before any context. MAX_SEQS=4 admits more than that and the rest queue.
+  after hq-single-c-prefix16k: GPU apps [VLLM::EngineCore, 22990 MiB;]; GPU total 23973 MiB
+  after hq-single-c-prefix31k: GPU apps [VLLM::EngineCore, 22990 MiB;]; GPU total 23973 MiB
+hq-batch-p: ready in 111.21 s; GPU KV cache size: 188,071 tokens Maximum concurrency for 150,000 tokens per request: 1.25x max_num_seqs=64 Model loading took 14.17 GiB ; VRAM VLLM::EngineCore, 22356 MiB;; total GPU 23339 MiB; overrides: GPU_UTIL=0.90
+  PASS  kvarn-v2-runner-0.33.0.patch applied (SPEC=dflash2 + CTX=huge available)
+== single-user DFlash2 drafter (optional, SPEC=dflash2)
+resolve_config: WARNING: SPEC=dflash2 is set but batch mode ignores it (SPEC is a single-user control)
+  after hq-batch-prefix16k: GPU apps [VLLM::EngineCore, 22736 MiB;]; GPU total 23719 MiB
+  after hq-batch-prefix31k: GPU apps [VLLM::EngineCore, 22736 MiB;]; GPU total 23719 MiB
+=== prefix run done 2026-12-03 07:27:41
