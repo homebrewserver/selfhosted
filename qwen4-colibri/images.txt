@@ -1,0 +1,12 @@
+alexgshaw/fix-git:20251031
+alexgshaw/prove-plus-comm:20251031
+alexgshaw/cobol-modernization:20251031
+alexgshaw/overfull-hbox:20251031
+alexgshaw/constraints-scheduling:20251031
+alexgshaw/kv-store-grpc:20251031
+alexgshaw/polyglot-c-py:20251031
+alexgshaw/openssl-selfsigned-cert:20251031
+alexgshaw/nginx-request-logging:20251031
+alexgshaw/git-leak-recovery:20251031
+alexgshaw/regex-log:20251031
+alexgshaw/log-summary-date-ranges:20251031

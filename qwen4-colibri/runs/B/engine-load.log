@@ -1,0 +1,51 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+[gateway] qwen38 engine, qwen4 chat template (from the checkpoint's chat_template.jinja)
+[qwen38] RAM plan: 256 expert cache slots/layer; --cap overrides
+[gguf] /m/ista/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf: 2 file(s), 912 tensors, read in place (native ggml types, no conversion)
+[gguf] mmproj /m/ista/mmproj-Qwen4-35B-A3B-BF16.gguf: 334 tensors
+== Qwen3.8-Flash-Next native text engine | cache=256/layer | CPU ==
+[tok] loaded 248320 base pieces + 33 added tokens (max id 248319) from /m/coli/iq3/tokenizer.json
+[qwen38] vision tower (mmproj): 27 blocks, hidden 1152, 16 heads, patch 16, merge 2
+[qwen38] native text weights: prefix=model, 40 layers, PLE=1, cache=256/layer, FP8=native, BF16=native (resident matrices 4.40 GiB)
+[qwen38] MTP head mtp.*: wiring b (a norm per stream, fc_hidden per stream), RoPE base 1e+07, 32.74 MiB resident; routed experts Q4_K from the snapshot (the model's GGUF), cache 256 (Q38_MTP_CAP) x 1.69 MiB = 0.42 GiB full
+[qwen38] MTP norm weights, mean: embedding -0.8517, hidden -0.3357, mixer 3.1767 (q38_rms0 scales by 1+w; a plain norm's weights would sit near 1)
+[qtier] qwen38: 4.63 GiB asked for the CUDA chain (its mirrors at 65536 positions, its scratch and own matrices)
+[qtier] RAM holds 256 of 256 experts a layer: the tier copies each expert it takes as it passes
+[qtier] COLI_GPUS unset: selecting 1 visible device(s)
+[CUDA] device 0: NVIDIA GeForce RTX 3090, 25.3 GB VRAM, sm_86, PCI 0000:09:00
+[qtier] dev 0: 22.3 GB free, allowance 21.3 GB
+[place] auto: dev 0 holds 6391.4 MB of trunk (lmhead yes, 0 dnproj layers), 15.03 GB left for experts
+[qtier] dev 0: budget 15.03 GB for experts (~13540 experts) after trunk
+[qtier] dev 0: the GGUF experts' arena, 11.37 GB in slots of their layers' sizes (12 sizes, 0.70 to 1.30 MB; the largest layer's for every expert would hold 12% fewer)
+[qtier] CUDA VRAM expert tier active: 1 device(s), 1.30 MB/expert, copied as they pass
+[CUDA] mode: routed experts (qwen36 VRAM tier)
+[qtier] qwen38: the GGUF's experts on the CUDA tier as the file has them (RAM LRU 256/layer; experts go to VRAM as they get hot)
+[qtier] qwen38 trunk: 421 of 421 offered matrices resident (int8, a GGUF's blocks as they are; 1.61 GiB; 0.06 GiB of BF16 released) in 0.3s; the rest answers from the CPU
+[qwen38] trunk: 31 matrices int8 on the CPU (0.03 GiB, 0.00 GiB of BF16 released) in 0.0s; Q38_TRUNK_CPU_INT8=0 keeps BF16
+[chain] qwen38: the MTP head's layer on device 0 too (its routed experts the host's step; Q38_MTP_CHAIN=0: the head on the CPU)
+[chain] qwen38: the MTP head's 256 routed experts on the card in Q2_0 (0.21 GiB, from Q4_K in 0.8 s; COLI_CUDA_CHAIN_MTP_CARD=0: in RAM)
+[chain] qwen38: a decode step's routed experts in the frame (the tier's residents by address, format 100 (a GGUF's blocks, by layer), group 0; COLI_CUDA_CHAIN_MOE=0: the host's step)
+[chain] qwen38: 40 layers on CUDA device 0 (11 QSA), the final mixer and lm_head too; 1.63 GiB of the tier's trunk, 185.3 MiB uploaded by the chain, 6.7 MiB of parameters
+[qwen38] MTP drafts per verify 3, the verify's depth by their probabilities 1 (the head on the card; Q38_MTP_DRAFTS, Q38_MTP_PSTEP set them)
+[qwen38] routed experts: GGUF IQ2_XXS/IQ2_XXS/IQ3_S (layer 0), 0.95 MiB per expert; cache 256/layer
+[qtier] qwen38: warm start, 10240 of the GGUF's experts in VRAM, the history's most used first (no history: expert by expert across the layers) -- 5.8 s
+[qwen38 MTP] draft vocabulary: top 64000 + 3/4 rule + conversation, no counts file at /m/coli/iq3/.coli_vocab yet
+resident weights loaded in 4.8s | RSS after load: 5.10 GB
+[chain] qwen38: a 2048-row chunk's buffers reserved and the backend's kernels loaded before the first request (259 ms)
+[gateway] input modalities: text, image
+OpenAI-compatible API listening on http://127.0.0.1:8080/v1
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -

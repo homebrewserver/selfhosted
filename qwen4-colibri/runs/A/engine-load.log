@@ -1,0 +1,58 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+[gateway] qwen38 engine, qwen4 chat template (from the checkpoint's chat_template.jinja)
+[qwen38] RAM plan: 256 expert cache slots/layer; --cap overrides
+[gguf] /m/unsloth/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf: 2 file(s), 912 tensors, read in place (native ggml types, no conversion)
+[gguf] mmproj /m/unsloth/mmproj-F16.gguf: 334 tensors
+== Qwen3.8-Flash-Next native text engine | cache=256/layer | CPU ==
+[tok] loaded 248320 base pieces + 33 added tokens (max id 248319) from /m/coli/q4/tokenizer.json
+[qwen38] vision tower (mmproj): 27 blocks, hidden 1152, 16 heads, patch 16, merge 2
+[qwen38] native text weights: prefix=model, 40 layers, PLE=1, cache=256/layer, FP8=native, BF16=native (resident matrices 4.19 GiB)
+[qwen38] MTP head mtp.*: wiring b (a norm per stream, fc_hidden per stream), RoPE base 1e+07, 38.87 MiB resident; routed experts Q5_K from the snapshot (the model's GGUF), cache 256 (Q38_MTP_CAP) x 2.06 MiB = 0.52 GiB full
+[qwen38] MTP norm weights, mean: embedding -0.8517, hidden -0.3357, mixer 3.1767 (q38_rms0 scales by 1+w; a plain norm's weights would sit near 1)
+[qtier] qwen38: 4.80 GiB asked for the CUDA chain (its mirrors at 65536 positions, its scratch and own matrices)
+[qtier] RAM holds 256 of 256 experts a layer: the tier copies each expert it takes as it passes
+[qtier] COLI_GPUS unset: selecting 1 visible device(s)
+[CUDA] device 0: NVIDIA GeForce RTX 3090, 25.3 GB VRAM, sm_86, PCI 0000:09:00
+[qtier] dev 0: 22.3 GB free, allowance 21.3 GB
+[place] auto: dev 0 holds 7092.3 MB of trunk (lmhead yes, 0 dnproj layers), 14.34 GB left for experts
+[qtier] dev 0: budget 14.34 GB for experts (~7340 experts) after trunk
+[qtier] dev 0: the GGUF experts' arena, 14.34 GB in slots of their layers' sizes (3 sizes, 1.82 to 2.20 MB; the largest layer's for every expert would hold 9% fewer)
+[qtier] CUDA VRAM expert tier active: 1 device(s), 2.20 MB/expert, copied as they pass
+[CUDA] mode: routed experts (qwen36 VRAM tier)
+[qtier] qwen38: the GGUF's experts on the CUDA tier as the file has them (RAM LRU 256/layer; experts go to VRAM as they get hot)
+[qtier] qwen38 trunk: 421 of 421 offered matrices resident (int8, a GGUF's blocks as they are; 2.12 GiB; 0.02 GiB of BF16 released) in 0.4s; the rest answers from the CPU
+[qwen38] trunk: 11 matrices int8 on the CPU (0.01 GiB, 0.00 GiB of BF16 released) in 0.0s; Q38_TRUNK_CPU_INT8=0 keeps BF16
+[chain] qwen38: the MTP head's layer on device 0 too (its routed experts the host's step; Q38_MTP_CHAIN=0: the head on the CPU)
+[chain] qwen38: the MTP head's 256 routed experts on the card in Q2_0 (0.21 GiB, from Q5_K in 0.8 s; COLI_CUDA_CHAIN_MTP_CARD=0: in RAM)
+[chain] qwen38: a decode step's routed experts in the frame (the tier's residents by address, format 100 (a GGUF's blocks, by layer), group 0; COLI_CUDA_CHAIN_MOE=0: the host's step)
+[chain] qwen38: 40 layers on CUDA device 0 (11 QSA), the final mixer and lm_head too; 1.63 GiB of the tier's trunk, 185.3 MiB uploaded by the chain, 6.7 MiB of parameters
+[qwen38] MTP drafts per verify 3, the verify's depth by their probabilities 1 (the head on the card; Q38_MTP_DRAFTS, Q38_MTP_PSTEP set them)
+[qwen38] routed experts: GGUF Q4_K/Q4_K/Q5_K (layer 0), 1.81 MiB per expert; cache 256/layer
+[qtier] qwen38: warm start, 7342 of the GGUF's experts in VRAM, the history's most used first (no history: expert by expert across the layers) -- 6.5 s
+[chain] qwen38: the pool's server: 16 threads for a decode step's pooled experts (COLI_CUDA_CHAIN_SERVE_THREADS=0: the recording thread's)
+[chain] qwen38: host pool, every expert (the 2898 the card leaves and its own 7342) in 19.92 GiB of page-locked RAM the device reads over the bus (10.6 s to allocate, 9.0 s to read; COLI_CUDA_CHAIN_POOL=0 off)
+[chain] qwen38: a step's pooled experts copied to the device first (16 places, 35.1 MiB; in a decode step over the bus)
+[chain] qwen38: a decode step's pooled experts on the CPU or read by the device over the bus, whichever the first decode steps measure faster (COLI_CUDA_CHAIN_POOL_READ=1 the bus, 0 the CPU)
+[chain] qwen38: a prompt chunk's layer's pooled experts copied to the device while the layers before it run (233 to 256 places a layer, 512.0 MiB; the most a layer has: 256; each at its layer's size)
+[chain] qwen38: a prompt's pooled experts on the CPU where that takes at most 1.5 times their copy (20.54 GB a chunk at 25.1 GB/s; 10.0 us a slot on the CPU's 24 threads, 28.3 % of the routes to the pool by the history): prompts of up to about 1362 rows (COLI_CUDA_CHAIN_POOL_CPU_ROWS=2048 at most, 0 off)
+[chain] qwen38: the card's 7342 slots are the chain's to fill (7342 held): up to 128 experts a forward promoted from the pool by this conversation's routes, none while the last 64 frames found 97 % or more of their routes on the card (COLI_CUDA_CHAIN_PROMOTE=0 keeps the warm start's set)
+[qwen38 MTP] draft vocabulary: top 64000 + 3/4 rule + conversation, no counts file at /m/coli/q4/.coli_vocab yet
+resident weights loaded in 3.9s | RSS after load: 24.70 GB
+[chain] qwen38: a 2048-row chunk's buffers reserved and the backend's kernels loaded before the first request (261 ms)
+[gateway] input modalities: text, image
+OpenAI-compatible API listening on http://127.0.0.1:8080/v1
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -

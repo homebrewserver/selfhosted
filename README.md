@@ -43,6 +43,7 @@ The GGUF files go in `ollama-vs-llamacpp/models/`; the other tests mount them fr
 | `lmstudio-install/` | Installing LM Studio as a headless server, on the host and in a cloud-init VM (uses LM Studio's official installer, not included) |
 | `openclaw-notes/` | OpenClaw in Docker with Ollama and a Discord bot: setup log |
 | `openclaw-lifecycle/` | OpenClaw setup, start-up and lifecycle tests in Docker and in a native Ubuntu VM |
+| `qwen4-colibri/` | Qwen4-35B-A3B in llama.cpp b13043 and colibri v2.4.0 with ISTA-DASLab's IQ3_XXS and unsloth's UD-Q4_K_XL: 12 Terminal-Bench 2.0 tasks in opencode through a logging proxy, replay of the recorded requests, cold prompts to 120k tokens, MTP. Own README |
 
 Each benchmark folder has its own `bench.py` (and `conc.py` where used), the runner
 script, the long prompt (`long-context.txt`), the raw `results.jsonl` and a setup log.

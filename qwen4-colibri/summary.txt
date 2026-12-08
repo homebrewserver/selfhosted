@@ -1,0 +1,61 @@
+## Agent runs (12 Terminal-Bench 2.0 tasks, opencode 1.19.6, 64k context)
+{"setup": "D", "name": "llama.cpp, IQ3_XXS", "tasks_ran": 12, "tasks_passed": 10, "agent_time_s_total": 1778, "timeouts": ["cobol-modernization"], "requests": 137, "input_tokens_median": 12196, "input_tokens_max": 50627, "output_tokens_total": 177242, "decode_tps_median": 168.6, "decode_tps_p10_p90": [153.7, 198.3], "ttft_s_median": 0.19, "ttft_s_median_over_20k": 0.2, "cached_reported": 137}
+{"setup": "C", "name": "llama.cpp, UD-Q4_K_XL", "tasks_ran": 12, "tasks_passed": 9, "agent_time_s_total": 1987, "timeouts": ["cobol-modernization"], "requests": 142, "input_tokens_median": 13171.0, "input_tokens_max": 49023, "output_tokens_total": 92583, "decode_tps_median": 106.7, "decode_tps_p10_p90": [90.8, 128.2], "ttft_s_median": 0.41, "ttft_s_median_over_20k": 0.43, "cached_reported": 142}
+{"setup": "B", "name": "colibri, IQ3_XXS", "tasks_ran": 12, "tasks_passed": 9, "agent_time_s_total": 2226, "timeouts": [], "requests": 154, "input_tokens_median": 17474.0, "input_tokens_max": 48187, "output_tokens_total": 180623, "decode_tps_median": 134.3, "decode_tps_p10_p90": [120.5, 153.1], "ttft_s_median": 0.25, "ttft_s_median_over_20k": 0.24, "cached_reported": 0}
+{"setup": "A", "name": "colibri, UD-Q4_K_XL", "tasks_ran": 12, "tasks_passed": 9, "agent_time_s_total": 1769, "timeouts": ["cobol-modernization"], "requests": 118, "input_tokens_median": 10562.0, "input_tokens_max": 49187, "output_tokens_total": 131433, "decode_tps_median": 129.6, "decode_tps_p10_p90": [117.4, 150.1], "ttft_s_median": 0.25, "ttft_s_median_over_20k": 0.22, "cached_reported": 0}
+
+## Per task: reward, agent seconds
+cobol-modernization (0.0, 900) (0.0, 900) (0.0, 216) (0.0, 900)
+constraints-scheduling (1.0, 22) (1.0, 84) (1.0, 83) (1.0, 76)
+fix-git (1.0, 80) (1.0, 86) (1.0, 121) (1.0, 130)
+git-leak-recovery (1.0, 17) (1.0, 22) (1.0, 134) (1.0, 129)
+kv-store-grpc (1.0, 91) (1.0, 92) (1.0, 306) (1.0, 85)
+log-summary-date-ranges (1.0, 12) (1.0, 13) (1.0, 17) (1.0, 18)
+nginx-request-logging (1.0, 85) (1.0, 103) (1.0, 75) (1.0, 20)
+openssl-selfsigned-cert (1.0, 80) (0.0, 76) (1.0, 11) (1.0, 16)
+overfull-hbox (1.0, 221) (1.0, 301) (1.0, 605) (1.0, 130)
+polyglot-c-py (0.0, 143) (0.0, 80) (0.0, 513) (0.0, 92)
+prove-plus-comm (1.0, 19) (1.0, 76) (1.0, 17) (1.0, 81)
+regex-log (1.0, 109) (1.0, 153) (0.0, 127) (0.0, 91)
+
+## Context sweep (131,072 context, cold, two runs, 256 tokens out): prompt tokens, first token s, prefill tok/s, decode tok/s
+D 3926 [2.17, 1.36] mean 1.8 [1807, 2886] mean 2347 [158.4, 172.8] mean 165.6
+D 28769 [11.09, 10.32] mean 10.7 [2595, 2787] mean 2691 [161.4, 169.5] mean 165.5
+D 120383 [45.83, 52.56] mean 49.2 [2627, 2290] mean 2459 [145.4, 140.9] mean 143.2
+C 3926 [4.86, 4.18] mean 4.5 [807, 939] mean 873 [92.1, 100.3] mean 96.2
+C 28765 [31.1, 30.58] mean 30.8 [925, 941] mean 933 [84.7, 94.7] mean 89.7
+C 120384 [130.32, 131.1] mean 130.7 [924, 918] mean 921 [88.8, 85.6] mean 87.2
+B 3923 [1.97, 1.55] mean 1.8 [1996, 2523] mean 2259 [144.0, 154.4] mean 149.2
+B 28767 [14.28, 12.82] mean 13.5 [2015, 2245] mean 2130 [153.9, 138.7] mean 146.3
+B 120386 [66.76, 62.89] mean 64.8 [1803, 1914] mean 1859 [106.9, 107.7] mean 107.3
+A 3924 [1.43, 1.32] mean 1.4 [2746, 2975] mean 2861 [123.9, 142.4] mean 133.2
+A 28770 [11.6, 11.25] mean 11.4 [2481, 2556] mean 2518 [134.5, 120.7] mean 127.6
+A 120388 [58.26, 56.4] mean 57.3 [2067, 2135] mean 2101 [95.5, 94.0] mean 94.8
+
+## Replay of setup D's 145 recorded agent requests (greedy, up to 512 tokens out, 131,072 context)
+D 145 input median 12196 max 50627 output total 44450 decode median 172.7 ttft median 0.43 p90 2.74 max 13.4 total s 448
+C 145 input median 12196 max 50627 output total 43765 decode median 100.8 ttft median 0.93 p90 7.75 max 36.4 total s 928
+B 145 input median 12196 max 50627 output total 43166 decode median 163.4 ttft median 0.62 p90 3.27 max 13.6 total s 487
+A 145 input median 12196 max 50627 output total 42815 decode median 147.2 ttft median 0.67 p90 3.68 max 12.5 total s 515
+
+## Short prompt (55 tokens in, 600 out, temperature 0), three runs, median
+llama-iq3-nomtp [112.3, 124.6, 124.1] median 124.1
+llama-iq3-mtp2 [185.3, 195.7, 194.4] median 194.4
+llama-iq3-mtp3 [173.3, 184.0, 183.0] median 183.0
+llama-q4-nomtp [90.9, 96.2, 95.9] median 95.9
+llama-q4-mtp2 [112.6, 118.6, 119.0] median 118.6
+llama-q4-mtp3 [117.0, 120.5, 118.5] median 118.5
+coli-iq3 [171.4, 175.0, 171.9] median 171.9
+coli-q4 [156.3, 158.5, 163.9] median 158.5
+
+## Default sampling vs greedy, first 30 replayed requests twice each, up to 512 tokens out, 64k context
+D default 60 decode median 160.9
+D greedy 60 decode median 171.2
+B default 60 decode median 134.6
+B greedy 60 decode median 158.6
+
+## Memory during the agent runs (median, max), MiB; GPU includes the desktop
+D {'vram_mib': (17581, 17617), 'engine_mem': (7640, 9945), 'host_used_mib': (16442, 19137)} GPU at 131,072 context: 19463 MiB
+C {'vram_mib': (23345, 23361), 'engine_mem': (11796, 14930), 'host_used_mib': (15404, 18938)} GPU at 131,072 context: 23152 MiB
+B {'vram_mib': (19181, 19323), 'engine_mem': (11889, 15084), 'host_used_mib': (20757, 23565)} GPU at 131,072 context: 21035 MiB
+A {'vram_mib': (23919, 23951), 'engine_mem': (33843, 35195), 'host_used_mib': (42088, 43787)} GPU at 131,072 context: 23001 MiB
