@@ -1,0 +1,32 @@
+LiteLLM could not resolve model 'local/qwen4'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+LiteLLM could not resolve model 'local/qwen4'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+  12/12 Mean: 0.818 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1:13:26 0:00:00
+tb2-subset • opencode • local/qwen4
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│     11 │          7 │ 0.818 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     2 │
+│ 1.0    │     9 │
+└────────┴───────┘
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Exception                 ┃ Count ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━┩
+│ AgentTimeoutError         │     1 │
+│ NonZeroAgentExitCodeError │     5 │
+│ AgentSetupTimeoutError    │     1 │
+└───────────────────────────┴───────┘
+
+Job Info
+Total runtime: 1h 13m 26s
+Results written to jobs/setup-D/result.json
+Inspect results by running `harbor view jobs`
+Share results by running `harbor upload jobs/setup-D`
+
+harbor exit 0

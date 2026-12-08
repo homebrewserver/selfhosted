@@ -1,0 +1,1 @@
+{"model":"qwen4","messages":[{"role":"user","content":"Write a Python function that parses an nginx access log line into a dict with ip, time, method, path, status and size. Include a short docstring."}],"max_tokens":600,"temperature":0}

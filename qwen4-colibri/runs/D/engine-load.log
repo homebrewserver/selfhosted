@@ -1,0 +1,12 @@
+warn: LLAMA_ARG_HOST environment variable is set, but will be overwritten by command line argument --host
+warn: LLAMA_ARG_PORT environment variable is set, but will be overwritten by command line argument --port
+0.00.395.828 I srv  llama_server: initializing ...
+0.00.395.839 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.397.025 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.399.112 I srv    load_model: loading model '/m/ista/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf'
+0.05.083.592 I cmn          init: llama threadpool init, n_threads = 12
+0.05.189.922 I common_speculative_init_result: creating MTP draft context against the target model '/m/ista/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf'
+0.05.213.862 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'
+0.05.263.220 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.05.263.262 I srv  server_run_i: model loaded
+0.05.264.526 I srv  server_on_li: listening on http://0.0.0.0:8080

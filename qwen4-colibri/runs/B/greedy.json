@@ -1,0 +1,242 @@
+[
+ {
+  "i": 0,
+  "prompt": "Write a Python function that checks whether a string is a palindrome, ignoring case and spaces.",
+  "status": 200,
+  "text": "Here's a Python function that checks if a string is a palindrome, ignoring case and spaces:\n\n```python\ndef is_palindrome(s):\n    # Remove spaces and convert to lowercase\n    cleaned = s.replace(\" \", \"\").lower()\n    \n    # Check if the cleaned string is equal to its reverse\n    return cleaned == cleaned[::-1]\n```\n\n**How it works:**\n1. `s.replace(\" \", \"\")` removes all spaces from the string\n2. `.lower()` converts the string to lowercase (making it case-insensitive)\n3. `cleaned[::-1]` creates a reversed copy of the cleaned string\n4. We compare the cleaned string with its reverse\n\n**Example usage:**\n```python\nprint(is_palindrome(\"A man a plan a canal Panama\"))  # True\nprint(is_palindrome(\"race car\"))                      # True\nprint(is_palindrome(\"hello world\"))                   # False\nprint(is_palindrome(\"Was it",
+  "tokens": null,
+  "usage": {
+   "prompt_tokens": 30,
+   "completion_tokens": 200,
+   "total_tokens": 230
+  }
+ },
+ {
+  "i": 1,
+  "prompt": "What is the capital of Australia, and why is it not Sydney?",
+  "status": 200,
+  "text": "The capital of Australia is **Canberra**.\n\nIt is a common misconception that Sydney is the capital, largely because it is the country's largest and most famous city. However, the decision to build Canberra was actually a compromise born out of intense rivalry between the two major contenders.\n\nWhen the Australian colonies federated in 1901, both Sydney (New South Wales) and Melbourne (Victoria) wanted to be the seat of the new federal government. Sydney was the oldest and wealthiest city, while Melbourne was serving as the temporary seat of government. The rivalry became so heated that the issue was deadlocked for years.\n\nTo solve this, a compromise was written into the constitution: the capital had to be located within New South Wales (to satisfy Sydney's claim) but not be Sydney itself (to prevent the dominance of the city where the temporary parliament was already meeting).\n\nConsequently, the site was chosen for a location roughly midway between Sydney and Melbourne. The name **Canberra",
+  "tokens": null,
+  "usage": {
+   "prompt_tokens": 26,
+   "completion_tokens": 200,
+   "total_tokens": 226
+  }
+ },
+ {
+  "i": 2,
+  "prompt": "Explain what a mixture-of-experts language model is in three sentences.",
+  "status": 200,
+  "text": "A mixture-of-experts (MoE) language model is an architecture that combines multiple specialized subnetworks, called \"experts,\" each trained to handle different types of inputs or tasks. During inference, a gating network dynamically selects and weights the most relevant experts for a given input, allowing the model to activate only a subset of parameters rather than the entire network. This approach improves efficiency and scalability, as it enables larger model capacity without proportionally increasing computational cost per query.",
+  "tokens": null,
+  "usage": {
+   "prompt_tokens": 27,
+   "completion_tokens": 95,
+   "total_tokens": 122
+  }
+ },
+ {
+  "i": 3,
+  "prompt": "Solve: a train leaves at 14:20 and arrives at 17:05. How long is the trip in minutes?",
+  "status": 200,
+  "text": "## Setting Up\n\nI need to find the elapsed time between **14:20** and **17:05**.\n\n## Breaking It Into Chunks\n\n**Step 1 \u2014 From 14:20 to 17:20 would be 3 hours**, but the train arrives earlier, so let's go a different way.\n\n**Step 1 \u2014 14:20 \u2192 15:00**\nThat's 40 minutes.\n\n**Step 2 \u2014 15:00 \u2192 17:00**\nThat's 2 hours = 120 minutes.\n\n**Step 3 \u2014 17:00 \u2192 17:05**\nThat's 5 minutes.\n\n## Adding Them Up\n\n$$40 + 120 + 5 = 165 \\text{ minutes}$$\n\n## Check\n\n165 minutes = ",
+  "tokens": null,
+  "usage": {
+   "prompt_tokens": 43,
+   "completion_tokens": 200,
+   "total_tokens": 243
+  }
+ },
+ {
+  "i": 4,
+  "prompt": "Translate into French: The server restarts every night at two o'clock.",
+  "status": 200,
+  "text": "Le serveur red\u00e9marre chaque nuit \u00e0 deux heures.",
+  "tokens": null,
+  "usage": {
+   "prompt_tokens": 27,
+   "completion_tokens": 12,
+   "total_tokens": 39
+  }
+ },
+ {
+  "i": 5,
+  "prompt": "Write a bash one-liner that counts the lines in every .py file under the current directory.",
+  "status": 200,
+  "text": "```bash\nfind . -name \"*.py\" -exec wc -l {} +\n```\n\n**How it works:**\n- `find .` \u2014 searches from the current directory downward\n- `-name \"*.py\"` \u2014 matches only Python files\n- `-exec wc -l {} +` \u2014 runs `wc -l` on the found files, batching as many as possible per invocation (more efficient than `\\;`, which spawns one process per file)\n\n**Useful variations:**\n\n```bash\n# Just the total, no per-file breakdown\nfind . -name \"*.py\" -exec cat {} + | wc -l\n\n# Sort by line count (highest last)\nfind . -name \"*.py\" -exec wc -l {} + | sort -n\n\n# Exclude virtualenv / cache dirs\nfind . -name \"*.py\" -not -path \"*/.venv/*\" -not -path \"*/__pycache__/*\" -exec wc",
+  "tokens": null,
+  "usage": {
+   "prompt_tokens": 32,
+   "completion_tokens": 200,
+   "total_tokens": 232
+  }
+ },
+ {
+  "i": 6,
+  "prompt": "Return a JSON object with the keys name, version and license for a fictional package called tinydb-lite.",
+  "status": 200,
+  "text": "```json\n{\n  \"name\": \"tinydb-lite\",\n  \"version\": \"1.0.0\",\n  \"license\": \"MIT\"\n}\n```",
+  "tokens": null,
+  "usage": {
+   "prompt_tokens": 33,
+   "completion_tokens": 38,
+   "total_tokens": 71
+  }
+ },
+ {
+  "i": 7,
+  "prompt": "List five differences between TCP and UDP.",
+  "status": 200,
+  "text": "TCP and UDP are both core protocols of the Internet Protocol Suite (IP), but they serve different purposes and have distinct characteristics. Here are five key differences between TCP (Transmission Control Protocol) and UDP (User Datagram Protocol):\n\n1. **Connection Orientation**:\n   - **TCP**: Connection-oriented. Before data can be sent, a connection must be established between the sender and receiver using a three-way handshake. This ensures that both parties are ready to communicate.\n   - **UDP**: Connectionless. Data can be sent without establishing a connection first. This makes UDP faster but less reliable.\n\n2. **Reliability**:\n   - **TCP**: Reliable. It guarantees that data will be delivered in the order sent and without errors. If packets are lost, TCP will retransmit them.\n   - **UDP**: Unreliable. It does not guarantee delivery, order, or integrity of data. Packets may be lost, duplicated, or delivered out of order.\n\n3",
+  "tokens": null,
+  "usage": {
+   "prompt_tokens": 20,
+   "completion_tokens": 200,
+   "total_tokens": 220
+  }
+ },
+ {
+  "i": 8,
+  "prompt": "Write a SQL query that returns the ten customers with the highest total order value.",
+  "status": 200,
+  "text": "Here's a SQL query that returns the ten customers with the highest total order value:\n\n```sql\nSELECT \n    c.customer_id,\n    c.first_name,\n    c.last_name,\n    SUM(o.total_amount) AS total_order_value\nFROM \n    customers c\nJOIN \n    orders o ON c.customer_id = o.customer_id\nGROUP BY \n    c.customer_id, c.first_name, c.last_name\nORDER BY \n    total_order_value DESC\nLIMIT 10;\n```\n\n**Explanation:**\n\n1. **JOIN**: We join the `customers` table with the `orders` table using the `customer_id` field to get order information for each customer.\n\n2. **SUM(o.total_amount)**: We calculate the total order value for each customer by summing up all their order amounts.\n\n3. **GROUP BY**: We group the results by customer so that we can aggregate the order values per customer.\n\n4. **ORDER BY",
+  "tokens": null,
+  "usage": {
+   "prompt_tokens": 28,
+   "completion_tokens": 200,
+   "total_tokens": 228
+  }
+ },
+ {
+  "i": 9,
+  "prompt": "What does the Linux command `chmod 640 file.txt` do?",
+  "status": 200,
+  "text": "The Linux command `chmod 640 file.txt` modifies the permissions of the file `file.txt` using numeric (octal) notation. Here's what each digit represents:\n\n- **6** (Owner): The owner of the file has read and write permissions. In binary, this is `110`, which means:\n  - Read (`r`) = 4\n  - Write (`w`) = 2\n  - No execute (`x`) = 0\n  - Total: 4 + 2 = 6\n\n- **4** (Group): The group associated with the file has read-only permissions. In binary, this is `100`, which means:\n  - Read (`r`) = 4\n  - No write (`w`) = 0\n  - No execute (`x`) = 0\n  - Total: 4\n\n- **0** (Others): All other users have no permissions. In",
+  "tokens": null,
+  "usage": {
+   "prompt_tokens": 28,
+   "completion_tokens": 200,
+   "total_tokens": 228
+  }
+ },
+ {
+  "i": 10,
+  "prompt": "Fix the bug in this code: def avg(xs): return sum(xs) / len(xs) if xs else None; print(avg([]) + 1)",
+  "status": 200,
+  "text": "The bug in the code is that `avg([])` returns `None`, and then you try to add `1` to `None`, which causes a `TypeError`.\n\nHere are a few ways to fix it, depending on what behavior you want:\n\n**Option 1: Handle the None case explicitly (most common)**\n```python\ndef avg(xs):\n    return sum(xs) / len(xs) if xs else None\n\nresult = avg([])\nif result is not None:\n    print(result + 1)\nelse:\n    print(\"Cannot add to None - empty list\")\n```\n\n**Option 2: Return 0 for empty lists instead of None**\n```python\ndef avg(xs):\n    return sum(xs) / len(xs) if xs else 0\n\nprint(avg([]) + 1)  # This will print 1\n```\n\n**Option 3: Use a default value parameter**\n```python\ndef",
+  "tokens": null,
+  "usage": {
+   "prompt_tokens": 44,
+   "completion_tokens": 200,
+   "total_tokens": 244
+  }
+ },
+ {
+  "i": 11,
+  "prompt": "Write a haiku about a home server running at night.",
+  "status": 200,
+  "text": "*Humming in the dark,*\n*Blue light blinks through silent rooms\u2014*\n*Data dreams all night.*",
+  "tokens": null,
+  "usage": {
+   "prompt_tokens": 24,
+   "completion_tokens": 25,
+   "total_tokens": 49
+  }
+ },
+ {
+  "i": 12,
+  "prompt": "Is 221 a prime number? Show your check.",
+  "status": 200,
+  "text": "## No \u2014 221 is **not** prime. It factors as 13 \u00d7 17.\n\n### The check\n\n**Step 1: Find the trial-divisor limit.**\nSince \u221a221 \u2248 14.87, I only need to test primes up to 14: namely 2, 3, 5, 7, 11, 13.\n\n**Step 2: Test each one.**\n\n| Prime | Test | Result |\n|---|---|---|\n| 2 | 221 is odd | \u2717 |\n| 3 | digit sum 2+2+1 = 5, not divisible by 3 | \u2717 |\n| 5 | doesn't end in 0 or 5 | \u2717 |\n| 7 | 221 = 7\u00b731 + 4 | \u2717 |\n| 1",
+  "tokens": null,
+  "usage": {
+   "prompt_tokens": 25,
+   "completion_tokens": 200,
+   "total_tokens": 225
+  }
+ },
+ {
+  "i": 13,
+  "prompt": "Summarize the plot of Romeo and Juliet in two sentences.",
+  "status": 200,
+  "text": "Two young star-crossed lovers from feuding families in Verona, Romeo Montague and Juliet Capulet, fall deeply in love and secretly marry, only to be thwarted by their families' ancient hatred and a series of tragic misunderstandings. Their ill-fated passion ultimately leads to both of their deaths, which finally reconciles their warring households.",
+  "tokens": null,
+  "usage": {
+   "prompt_tokens": 25,
+   "completion_tokens": 70,
+   "total_tokens": 95
+  }
+ },
+ {
+  "i": 14,
+  "prompt": "Write a Dockerfile for a small Flask app that listens on port 5000.",
+  "status": 200,
+  "text": "Here's a production-ready Dockerfile for a small Flask app:\n\n```dockerfile\n# syntax=docker/dockerfile:1\nFROM python:3.12-slim\n\n# Don't buffer logs, don't write .pyc files\nENV PYTHONDONTWRITEBYTECODE=1 \\\n    PYTHONUNBUFFERED=1\n\nWORKDIR /app\n\n# Install dependencies first so this layer is cached until requirements change\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n\nCOPY . .\n\n# Run as an unprivileged user\nRUN useradd --create-home --uid 10001 appuser\nUSER appuser\n\nEXPOSE 5000\n\nCMD [\"flask\", \"--app\", \"app\", \"run\", \"--host=0.0.0.0\", \"--port=5000\"]\n```\n\n**Key points:**\n\n- **`python:3.12-slim`",
+  "tokens": null,
+  "usage": {
+   "prompt_tokens": 31,
+   "completion_tokens": 200,
+   "total_tokens": 231
+  }
+ },
+ {
+  "i": 15,
+  "prompt": "Convert 72 degrees Fahrenheit to Celsius and show the formula.",
+  "status": 200,
+  "text": "## Conversion: 72 \u00b0F \u2192 \u00b0C\n\n**Formula:**\n\n$$\u00b0C = (\u00b0F - 32) \\times \\frac{5}{9}$$\n\n**Steps:**\n\n1. Subtract 32:  72 \u2212 32 = **40**\n2. Multiply by 5:  40 \u00d7 5 = **200**\n3. Divide by 9:  200 \u00f7 9 = **22.22\u2026**\n\n**Answer: 72 \u00b0F \u2248 22.2 \u00b0C**\n\n*(Quick check: 72 \u00b0F is a mild room/warm day temperature, which lines up with about 22 \u00b0C.)*",
+  "tokens": null,
+  "usage": {
+   "prompt_tokens": 25,
+   "completion_tokens": 158,
+   "total_tokens": 183
+  }
+ },
+ {
+  "i": 16,
+  "prompt": "Write a regular expression that matches an IPv4 address and explain each part.",
+  "status": 200,
+  "text": "Here's a regular expression that matches a valid IPv4 address:\n\n```\n^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$\n```\n\nLet me break down each part:\n\n1. `^` - Asserts position at the start of the string.\n2. `((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}` - Matches the first three octets followed by a dot.\n   - `(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)` - Matches a number",
+  "tokens": null,
+  "usage": {
+   "prompt_tokens": 27,
+   "completion_tokens": 200,
+   "total_tokens": 227
+  }
+ },
+ {
+  "i": 17,
+  "prompt": "What is the difference between a process and a thread?",
+  "status": 200,
+  "text": "# Process vs. Thread\n\n## The Core Distinction\n\nA **process** is an instance of a running program that has its own **isolated address space** \u2014 its own memory, file descriptors, and resources. A **thread** is an independent executable path *within* a single process, sharing that process's resources with other threads.\n\nThe simplest way to think about it: **processes are containers of resources; threads are containers of execution.**\n\n## What Each Process Has\n\n- Virtual address space (code, data, heap, stack segments)\n- A table of open file descriptors, sockets, signal handlers\n- At least one thread (the main thread)\n- Its own kernel-level scheduling entity in most OS designs\n\n## What Threads Share (Within a Process)\n\n- Address space and heap\n- Global/static variables\n- Open file descriptors\n- Signal dispositions\n- Code segment\n\n## What Each Thread Has Privately\n\n- Its own stack\n- Thread ID",
+  "tokens": null,
+  "usage": {
+   "prompt_tokens": 23,
+   "completion_tokens": 200,
+   "total_tokens": 223
+  }
+ },
+ {
+  "i": 18,
+  "prompt": "Write a short commit message for a change that adds retry logic to an HTTP client.",
+  "status": 200,
+  "text": "Here are a few options for the commit message, depending on the specific details of your implementation:\n\n**Option 1: Standard & Clear (Recommended)**\n```text\nfeat(http): add retry logic with exponential backoff\n\nImplemented a retry mechanism for the HTTP client to handle transient network failures.\nIncludes exponential backoff and a maximum retry limit of 3 attempts.\n```\n\n**Option 2: Concise (One-liner)**\n```text\nfeat: add automatic retry logic to HTTP client requests\n```\n\n**Option 3: If you are only retrying specific errors (e.g., 5xx)**\n```text\nfix(http): retry requests on 5xx server errors\n\nThe client previously failed immediately on server errors. This change adds\nretry logic specifically for 500-503 status codes to improve resilience.\n```\n\n**Best Practices Reminder:**\n*   **Subject Line:** Keep it under 50 characters if possible.",
+  "tokens": null,
+  "usage": {
+   "prompt_tokens": 29,
+   "completion_tokens": 200,
+   "total_tokens": 229
+  }
+ },
+ {
+  "i": 19,
+  "prompt": "Name three ways to reduce the VRAM a local LLM needs.",
+  "status": 200,
+  "text": "To run a local Large Language Model (LLM) efficiently, you are essentially trying to minimize the memory footprint of the model's parameters and the data required during inference. There are several standard techniques to achieve this, ranging from changing how the model is stored to adjusting how it processes information.\n\nThe most common and effective method is **Quantization**. Standard models usually run with 16-bit floating-point precision (FP16), meaning every parameter takes up 2 bytes of memory. Quantization reduces this precision\u2014for example, to 8-bit (INT8) or even 4-bit (INT4). By compressing the numbers that represent the model's weights, you can drastically cut memory usage. A 4-bit quantized model requires roughly one-quarter of the VRAM of a standard FP16 model, often with only a minor trade-off in performance quality.\n\nAnother significant factor is the **Context Window** (or Context Length). When you feed text into an LLM,",
+  "tokens": null,
+  "usage": {
+   "prompt_tokens": 26,
+   "completion_tokens": 200,
+   "total_tokens": 226
+  }
+ }
+]
