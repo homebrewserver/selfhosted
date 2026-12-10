@@ -1,0 +1,4 @@
+run,valid %,intent acc,action acc,values acc,all correct
+"base, zero-shot",83.0,47.4,34.8,28.8,9.6
+"base, few-shot",100.0,57.0,53.6,51.0,23.6
+"fine-tuned (LoRA r=16, 4000 ex.)",100.0,90.2,87.2,80.2,70.6
