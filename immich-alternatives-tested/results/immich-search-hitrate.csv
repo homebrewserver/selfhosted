@@ -1,7 +1,0 @@
-query,ground_truth_size,hits_in_top10,hit_rate,returned,notes
-dog,70,10,1.00,10,
-beach,70,8,0.80,10,
-birthday,70,7,0.70,10,
-dog on the beach,140,6,0.60,10,compound; ground truth = dog UNION beach (lenient proxy)
-einstein,13,10,1.00,10,
-chaplin,16,8,0.80,10,16 files/13 unique per addendum; set uses manifest basenames

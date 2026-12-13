@@ -1,7 +1,0 @@
-query,run1_ms,run2_ms,run3_ms,median_ms,total_matches,returned
-dog,16.4,15.0,15.5,15.5,10,10
-beach,15.1,19.9,22.4,19.9,10,10
-birthday,15.4,15.9,15.1,15.4,10,10
-dog on the beach,16.6,14.8,14.1,14.8,10,10
-einstein,13.4,14.1,13.8,13.8,10,10
-chaplin,13.9,16.2,15.1,15.1,10,10
