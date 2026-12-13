@@ -1,0 +1,28 @@
+# PhotoPrism run #3 — pinned 261029 (2026-10-29 stable, Community Edition, CPU TensorFlow).
+# Index mode (PhotoPrism native): library bind-mounted read-write at /photoprism/originals,
+# derived data (thumbs, DB, sidecars) in the storage volume. Untouched-originals proven by
+# sha256 before/after (raw/photoprism/sha256-before.txt / -after.txt).
+services:
+  photoprism:
+    image: photoprism/photoprism:261029
+    container_name: photoprism
+    restart: unless-stopped
+    security_opt:
+      - seccomp:unconfined
+    ports:
+      - "2342:2342"
+    environment:
+      PHOTOPRISM_ADMIN_USER: "admin"
+      PHOTOPRISM_ADMIN_PASSWORD: "${PHOTOPRISM_ADMIN_PASSWORD}"
+      PHOTOPRISM_SITE_URL: "http://localhost:2342/"
+      PHOTOPRISM_AUTH_MODE: "password"
+      PHOTOPRISM_DISABLE_TLS: "true"
+      PHOTOPRISM_IDLE_MODE: "false"
+    volumes:
+      - ./library:/photoprism/originals
+      - photoprism-storage:/photoprism/storage
+    shm_size: "1g"
+    stop_grace_period: 60s
+
+volumes:
+  photoprism-storage:

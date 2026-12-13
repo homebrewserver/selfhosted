@@ -1,0 +1,57 @@
+# Immich metrics snapshots — run #1 (2026-12-13)
+
+## PRE-START HOST BASELINE (2026-12-13T01:25:03+05:00) — app not yet up
+               total        used        free      shared  buff/cache   available
+Mem:            62Gi        20Gi        16Gi       894Mi        27Gi        42Gi
+Swap:          8.0Gi       7.5Gi       502Mi
+--- library baseline (denominator for storage-overhead %) ---
+3.7G	./library
+1144
+llamacpp-embeddings-small 285.7MiB / 62.72GiB 0.44% 0.04%
+
+## POST-SETUP (2026-12-13T01:27:40+05:00) — 4 containers up, admin created, idle (no library yet)
+immich_server 1.636GiB / 62.72GiB 2.61% 0.06%
+immich_machine_learning 195.9MiB / 62.72GiB 0.31% 0.05%
+immich_postgres 462.2MiB / 62.72GiB 0.72% 0.01%
+immich_redis 5.77MiB / 62.72GiB 0.01% 0.06%
+               total        used        free      shared  buff/cache   available
+Mem:            62Gi        22Gi        10Gi       1.0Gi        31Gi        39Gi
+24K	library
+0	postgres
+
+## INSTALL SURFACE sizes (2026-12-13T01:28:45+05:00)
+ghcr.io/immich-app/immich-server@sha256:fc880c1bf665b4aab1e74c15e56ab871225989cd546536e6b77e771869af06bd 2.51GB
+ghcr.io/immich-app/immich-machine-learning@sha256:739405742a79bd7447227c553bb62ed5491aa36acf00bc667af7f9c93b6fae91 1.04GB
+valkey/valkey@sha256:48332870af354a799964c0012ae1194a0bf2bf894eb508f945810596dc2d8d11 66.7MB
+valkey/valkey@sha256:418652cfb58ef879d4978c33553735d7147016032d5aefaa14c828e611eb9dfd 168MB
+ghcr.io/immich-app/postgres@sha256:bcf63357... 942M
+
+## POST-IMPORT (2026-12-13T01:33:08+05:00) — right after upload loop ends (indexing/ML may still drain)
+immich_server 5.9GiB / 62.72GiB 9.41% 502.16%
+immich_machine_learning 951.5MiB / 62.72GiB 1.48% 84.25%
+immich_postgres 526.8MiB / 62.72GiB 0.82% 4.18%
+immich_redis 9.656MiB / 62.72GiB 0.02% 0.62%
+3.4G	library
+0	postgres
+
+## POST-IMPORT du (corrected, root container — 2026-12-13T01:36:15+05:00)
+4.0K	/work/library/backups
+385M	/work/library/encoded-video
+4.0K	/work/library/library
+4.0K	/work/library/profile
+208M	/work/library/thumbs
+3.4G	/work/library/upload
+356M	/work/postgres
+TOTAL
+4.0G	/work/library
+356M	/work/postgres
+[2026-12-13T01:49:59+05:00] FINAL POST-INDEX du (queues idle, post-CLIP): thumbs 209M, encoded-video 385M, upload 3.4G, postgres 365M; library total 4.0G. Source 3.7G -> footprint 4.36G = +18% (dedup saved 0.3G). Index drain: metadata window 01:32:49-01:36:06 (asset_exif.updatedAt), all-idle 01:37:59 (~310s from import); sampler started 01:36:05 LATE so bulk drained pre-sampling. Peak index RAM: server 2.77 GiB / ML 1.42 GiB / host 25.8 GiB. smartSearch failed first boot (race), rebuilt 1111/1116 in 45s.
+
+[2026-12-13T02:03:04+05:00] RUN #1 (IMMICH) FINAL STATE — before teardown for Ente
+  assets: 1216
+  smart_search: 1211
+  asset_ocr: 867
+  faces (asset_face): 889
+  final du: thumbs 209M / encoded-video 385M / upload 3.4G / postgres 365M; library total 4.0G; footprint 4.36G = +18% over 3.7G source
+  scores.csv rows: 29
+  deferred depth items (not measured run #1): RAM-cap ladder, restore drill, emulator (category 4), full export
