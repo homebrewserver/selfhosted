@@ -1,7 +1,7 @@
 # selfhosted
 
-Test scripts, raw results and setup notes for a series of local LLM runner tests
-(Ollama, llama.cpp, LM Studio, vLLM, OpenClaw) on one consumer GPU.
+Test scripts, raw results and setup notes for self-hosted tests on one machine: local LLM runners
+(Ollama, llama.cpp, LM Studio, vLLM, OpenClaw) on one consumer GPU, and photo apps (Immich and alternatives).
 
 The code here is exactly as it was run. Model files, caches, VM images and
 credentials are not included.
@@ -38,6 +38,7 @@ The GGUF files go in `ollama-vs-llamacpp/models/`; the other tests mount them fr
 | `vllm-vs-llamacpp-v1/` | The llama.cpp runs from `vllm-vs-llamacpp/` repeated on v1.0.0 (`server-cuda-v1.0.0-b12359-b1b770d`), plus a same-day check on `server-cuda-b12199` |
 | `qwen38-four-engines/` | Ollama 0.40.15, llama.cpp v1.0.0, LM Studio (runtime 2.79.0) and vLLM 0.33.0 with Qwen3.8-27B: 1 to 32 requests, 8 long prompts at once, MTP speculative decoding, GPU memory, start-up. Results summary in `summary.md` |
 | `ollama-gpu/` | Ollama "not using GPU" cases: missing `--gpus`, `num_gpu`, large `num_ctx`, memory held by another server |
+| `immich-alternatives-tested/` | Immich, PhotoPrism, LibrePhotos, Lychee and Ente on one 1,144-photo library: library builder and manifest, search recall script and raw search results, memory and timing samples, compose files |
 | `ollama-hf/` | Running Hugging Face GGUF models in Ollama, with and without a Modelfile |
 | `ollama-remove/` | Uninstalling Ollama and deleting models |
 | `lmstudio-install/` | Installing LM Studio as a headless server, on the host and in a cloud-init VM (uses LM Studio's official installer, not included) |
